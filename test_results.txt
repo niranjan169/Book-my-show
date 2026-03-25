@@ -1,0 +1,29 @@
+﻿=== MOVIE TICKET BOOKING SYSTEM SIMULATION ===
+
+SCENARIO 1: Alice and Bob try to book the same seats concurrently.
+User Bob added to waitlist for show SHOW-1
+AUDIT: [2026-03-25T09:24:13.908376300] Action: CREATE_BOOKING | User: U1 | Details: Booking ID: 117109ef-54aa-4422-bcea-196e74c3a0e0, Seats: 2
+Alice Success: 117109ef-54aa-4422-bcea-196e74c3a0e0
+Bob failed and added to waitlist: Seats are already locked or booked.
+
+SCENARIO 2: Alice confirms her booking.
+AUDIT: [2026-03-25T09:24:13.910462100] Action: CONFIRM_BOOKING | User: U1 | Details: Booking ID: 117109ef-54aa-4422-bcea-196e74c3a0e0
+Sending EMAIL notification to alice@example.com: Booking 117109ef-54aa-4422-bcea-196e74c3a0e0 is now CONFIRMED
+Sending SMS notification to Alice: Booking 117109ef-54aa-4422-bcea-196e74c3a0e0 status is CONFIRMED
+Retrying confirmation with same key (Idempotency test)...
+Idempotency hit: Payment already processed for key IDEM-123
+
+SCENARIO 3: Alice cancels her booking, notify waitlist.
+AUDIT: [2026-03-25T09:24:13.916043400] Action: CANCEL_BOOKING | User: U1 | Details: Booking ID: 117109ef-54aa-4422-bcea-196e74c3a0e0
+Sending EMAIL notification to alice@example.com: Booking 117109ef-54aa-4422-bcea-196e74c3a0e0 is now CANCELLED
+Sending SMS notification to Alice: Booking 117109ef-54aa-4422-bcea-196e74c3a0e0 status is CANCELLED
+Notifying next user from waitlist: Bob
+Notification sent to Bob that seats are available.
+
+SCENARIO 4: Simulate lock expiration.
+AUDIT: [2026-03-25T09:24:13.919669900] Action: CREATE_BOOKING | User: U1 | Details: Booking ID: 2a837d0f-ed1c-48bb-9d7d-4ea7ae86414b, Seats: 1
+Seat 3 locked by Alice. Status: LOCKED
+Wait for lock expiration simulation (triggering manually)...
+Seat 3 is now: LOCKED
+
+=== SIMULATION COMPLETE ===
